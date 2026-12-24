@@ -167,3 +167,54 @@ h1, h2 { font-weight: 400; letter-spacing: -0.01em; } /* DM Serif Display has on
 @media (max-width: 760px) {
   .hero-shade { background: linear-gradient(0deg, rgba(26, 20, 38, 0.97) 0%, rgba(26, 20, 38, 0.78) 55%, rgba(26, 20, 38, 0.25) 100%); } /* stronger bottom-up shade on phones */
 }
+
+/* ===== Beatriz's own look: the salon mirror on Broadway ===== */
+.beatriz { --cherry: #8E1037; --cherry-deep: #4A0A1E; --pink: #FADCE6; --bulb: #FFD36B; --fashion: 'Rozha One', 'DM Serif Display', serif; background: var(--pink); } /* cherry, bubblegum pink and vanity-bulb gold */
+.beatriz .site-header, .beatriz .prices, .beatriz .visit { background-color: var(--cherry-deep); } /* dark bands go deep cherry */
+.beatriz .flag-stripe { height: 6px; background: var(--bulb); } /* one gold line under the header */
+.beatriz h1, .beatriz h2 { font-family: var(--fashion); font-weight: 400; letter-spacing: -0.01em; } /* high-contrast fashion lettering, like a salon window */
+.beatriz .hero h1 { font-size: clamp(3rem, 7.5vw, 6rem); line-height: 1; } /* big headline */
+.beatriz h2 { color: var(--cherry-deep); } /* headings in cherry on the pink */
+.beatriz .prices h2, .beatriz .visit h2 { color: #fff; } /* white on the cherry bands */
+.beatriz .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--cherry); } /* plain small label */
+.beatriz .eyebrow-light { color: var(--bulb); } /* gold on cherry */
+.beatriz .logo span { color: var(--bulb); } /* "Unisex Salon" in gold */
+
+/* Buttons: cherry pills, gold on dark */
+.beatriz .btn-primary { background: var(--cherry); box-shadow: 0 10px 24px rgba(142, 16, 55, 0.35); } /* cherry button */
+.beatriz .btn-primary:hover { background: var(--cherry-deep); } /* darker on hover */
+.beatriz .site-header .btn-primary { background: var(--bulb); color: var(--cherry-deep); } /* gold call button on the dark header */
+
+/* The photos sit in vanity mirrors ringed with bulbs */
+.beatriz .inside-img, .beatriz .cut-img { border-radius: 999px 999px 24px 24px; border: 6px solid var(--bulb); outline: 9px dotted var(--bulb); outline-offset: 10px; box-shadow: none; } /* arched mirror; the dotted outline becomes a ring of round bulbs */
+
+/* Soft cards on the pink, no borders */
+.beatriz .service-card, .beatriz .fact, .beatriz .steps li { border: 0; background: #FFF5F8; box-shadow: none; } /* pale pink panels */
+.beatriz .service-card:hover { transform: none; } /* no hover lift */
+.beatriz .steps li::before { background: var(--cherry); } /* cherry number disc */
+.beatriz .price-list li { border-bottom: 1px solid rgba(255, 211, 107, 0.35); } /* gold rule between services */
+.beatriz .price-list .name { font-family: var(--fashion); font-weight: 400; font-size: 1.5rem; } /* service names in the fashion face */
+.beatriz .svc-desc { color: #F3C9D6; } /* pink description on cherry */
+
+/* Reviews: cherry cards with gold stars */
+.beatriz .reviews { background: #FFF5F8; } /* pale band behind the reviews */
+.beatriz .review { border: 0; background: var(--cherry); color: #fff; } /* cherry quote cards */
+.beatriz .review::before { color: var(--bulb); } /* gold stars */
+.beatriz .review figcaption { color: #F3C9D6; } /* soft source label */
+.beatriz .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.beatriz .link-row .text-link { margin-top: 0; color: var(--cherry); } /* the row holds the space above */
+.beatriz .hours-table { background: rgba(0, 0, 0, 0.2); } /* hours card a shade darker */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .beatriz .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 15; } /* two pills near the bottom */
+  .beatriz .action-bar a { padding: 15px 8px; border-radius: 999px; text-align: center; font-weight: 700; text-decoration: none; color: var(--cherry-deep); background: var(--bulb); box-shadow: 0 10px 24px rgba(74, 10, 30, 0.35); } /* gold Directions pill */
+  .beatriz .action-bar .action-main { background: var(--cherry); color: #fff; } /* cherry Book pill */
+  .beatriz { padding-bottom: 84px; } /* room so the pills never cover the footer */
+  .beatriz .hero .btn-row { display: none; } /* the bottom pills already cover these */
+  .beatriz .inside-img, .beatriz .cut-img { outline-width: 7px; outline-offset: 7px; width: calc(100% - 32px); margin: 16px auto; } /* smaller bulb ring that stays on screen */
+}
+.beatriz .hero-shade { background: linear-gradient(90deg, rgba(74, 10, 30, 0.9) 0%, rgba(74, 10, 30, 0.5) 50%, rgba(74, 10, 30, 0.05) 80%), linear-gradient(0deg, rgba(74, 10, 30, 0.85) 0%, rgba(74, 10, 30, 0) 45%); } /* the photo fades into cherry, not violet */
+@media (max-width: 640px) { .beatriz .hero-shade { background: linear-gradient(0deg, rgba(74, 10, 30, 0.96) 0%, rgba(74, 10, 30, 0.7) 50%, rgba(74, 10, 30, 0.1) 100%); } } /* one bottom-up fade on phones */
+.beatriz .fact-label { color: var(--cherry); text-transform: none; letter-spacing: 0; font-size: 0.9rem; } /* plain cherry labels on the fact cards */
